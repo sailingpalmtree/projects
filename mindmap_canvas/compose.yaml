@@ -1,0 +1,19 @@
+services:
+  mindmap:
+    build: .
+    ports:
+      - "127.0.0.1:5080:8000"
+    volumes:
+      - mindmap-data:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+
+volumes:
+  mindmap-data:

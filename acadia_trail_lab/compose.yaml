@@ -1,0 +1,91 @@
+name: fieldwork-acadia
+
+services:
+  init:
+    build:
+      context: .
+      target: web
+    image: fieldwork-acadia-web
+    user: "0:20000"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        mkdir -p /data /jobs/in /jobs/out /jobs/cancel &&
+        chown -R 10001:20000 /data /jobs &&
+        chmod 2770 /data /jobs /jobs/in /jobs/out /jobs/cancel
+    volumes:
+      - learning-data:/data
+      - execution-queue:/jobs
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN, FOWNER]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    restart: "no"
+
+  web:
+    build:
+      context: .
+      target: web
+    image: fieldwork-acadia-web
+    ports:
+      - "127.0.0.1:${FIELDWORK_PORT:-8765}:8080"
+    environment:
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4.1-mini}"
+    volumes:
+      - learning-data:/data
+      - execution-queue:/jobs
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    pids_limit: 64
+    mem_limit: 384m
+    cpus: 1
+    restart: unless-stopped
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      runner:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  runner:
+    build:
+      context: .
+      target: runner
+    image: fieldwork-acadia-runner
+    volumes:
+      - execution-queue:/jobs
+    network_mode: none
+    tmpfs:
+      # Native C++ binaries must execute here; only the ephemeral runner gets exec.
+      - /tmp:rw,exec,nosuid,nodev,size=256m,mode=1777
+    cap_drop: [ALL]
+    # The supervisor needs these only to create/clean workspaces, drop the
+    # compiler/program to nobody, and stop that user's processes.
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID, KILL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    pids_limit: 64
+    mem_limit: 1536m
+    cpus: 1.5
+    restart: unless-stopped
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import json,time; assert time.time()-json.load(open('/jobs/heartbeat.json'))['time'] < 65"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  learning-data:
+  execution-queue:

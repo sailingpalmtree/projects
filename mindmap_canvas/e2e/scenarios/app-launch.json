@@ -1,0 +1,9 @@
+{
+  "actions": [
+    {"type": "goto", "url": "http://127.0.0.1:5080"},
+    {"type": "wait_for_selector", "selector": ".react-flow__pane"},
+    {"type": "click", "selector": "button:has-text('Fit view')"},
+    {"type": "wait_for_timeout", "timeout_ms": 350},
+    {"type": "screenshot", "path": "canvas.png"}
+  ]
+}

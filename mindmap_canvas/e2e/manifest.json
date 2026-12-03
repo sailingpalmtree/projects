@@ -1,0 +1,9 @@
+{
+  "app_dir": "{repo_root}/mindmap_canvas",
+  "cwd": "{repo_root}",
+  "base_url": "http://127.0.0.1:5080",
+  "start_command": ["python3", "-m", "mindmap_canvas"],
+  "scenario_dir": "{app_dir}/e2e/scenarios",
+  "default_out_dir": "{app_dir}/e2e/artifacts",
+  "startup_timeout_seconds": 30
+}

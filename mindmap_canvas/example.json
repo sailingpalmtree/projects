@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "name": "Product architecture",
+  "attribute_definitions": {
+    "priority": ["high", "medium", "low"],
+    "status": ["idea", "in progress", "ready"],
+    "kpi": {"values": ["Throughput", "Stability", "Availability"], "multiple": true}
+  },
+  "nodes": [
+    {
+      "id": "platform",
+      "title": "Platform",
+      "labels": ["architecture", "team:platform"],
+      "attributes": {"kpi": ["Throughput", "Stability"]},
+      "parent_id": null,
+      "position": {"x": 60, "y": 60},
+      "size": {"width": 610, "height": 470},
+      "collapsed": false,
+      "labels_collapsed": false,
+      "color": "teal"
+    },
+    {
+      "id": "gateway",
+      "title": "API gateway",
+      "labels": ["backend", "critical", "team:platform"],
+      "attributes": {"priority": "high", "owner": "Platform team"},
+      "parent_id": "platform",
+      "position": {"x": 36, "y": 146},
+      "size": {"width": 240, "height": 150},
+      "collapsed": false,
+      "labels_collapsed": false,
+      "color": "teal"
+    },
+    {
+      "id": "worker",
+      "title": "Background worker",
+      "labels": ["backend", "async"],
+      "parent_id": "platform",
+      "position": {"x": 332, "y": 284},
+      "size": {"width": 240, "height": 150},
+      "collapsed": false,
+      "labels_collapsed": false,
+      "color": "blue"
+    },
+    {
+      "id": "workspace",
+      "title": "Customer workspace",
+      "labels": ["frontend", "critical"],
+      "attributes": {"priority": "medium", "status": "in progress"},
+      "description": "The customer-facing UI.\nIncludes configuration, activity, and service health.",
+      "description_collapsed": false,
+      "parent_id": null,
+      "position": {"x": 810, "y": 86},
+      "size": {"width": 262, "height": 240},
+      "collapsed": false,
+      "labels_collapsed": false,
+      "color": "blue"
+    },
+    {
+      "id": "storage",
+      "title": "Data layer",
+      "labels": ["backend", "data"],
+      "parent_id": null,
+      "position": {"x": 810, "y": 390},
+      "size": {"width": 280, "height": 292},
+      "collapsed": false,
+      "labels_collapsed": false,
+      "color": "amber"
+    },
+    {
+      "id": "database",
+      "title": "Primary database",
+      "labels": ["data", "critical"],
+      "parent_id": "storage",
+      "position": {"x": 22, "y": 128},
+      "size": {"width": 236, "height": 140},
+      "collapsed": false,
+      "labels_collapsed": true,
+      "color": "amber"
+    }
+  ],
+  "edges": [
+    {
+      "id": "request",
+      "source": "workspace",
+      "target": "gateway",
+      "source_handle": "left",
+      "target_handle": "right",
+      "title": "requests",
+      "labels": ["https", "critical"],
+      "attributes": {"priority": "high"},
+      "labels_collapsed": false
+    },
+    {
+      "id": "jobs",
+      "source": "gateway",
+      "target": "worker",
+      "source_handle": "bottom",
+      "target_handle": "left",
+      "title": "queues work",
+      "labels": ["backend", "async"],
+      "labels_collapsed": true
+    },
+    {
+      "id": "writes",
+      "source": "worker",
+      "target": "storage",
+      "source_handle": "right",
+      "target_handle": "left",
+      "title": "persists",
+      "labels": ["backend", "data"],
+      "labels_collapsed": false
+    }
+  ],
+  "viewport": {"x": 0, "y": 0, "zoom": 0.8},
+  "filters": {"include": [], "exclude": [], "max_depth": null}
+}

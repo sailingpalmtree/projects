@@ -1,0 +1,12 @@
+{"actions": [
+  {"type": "goto", "url": "{base_url}/"},
+  {"type": "wait_for_selector", "selector": "#missionTitle"},
+  {"type": "wait_for_selector", "selector": ".leaflet-interactive"},
+  {"type": "wait_for_timeout", "timeout_ms": 2500},
+  {"type": "screenshot", "path": "workshop.png", "full_page": true},
+  {"type": "click", "selector": ".sidebar nav [data-action=\"path\"]"},
+  {"type": "screenshot", "path": "learning-path.png", "full_page": true},
+  {"type": "click", "selector": "[data-close=\"pathDialog\"]"},
+  {"type": "click", "selector": ".topbar [data-action=\"tutor\"]"},
+  {"type": "screenshot", "path": "tutor.png", "full_page": true}
+]}

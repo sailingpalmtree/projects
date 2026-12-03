@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173e35">
+  <meta name="description" content="A personal programming workshop built around real Acadia trails. Learn C++ and Python by making a hiking tool of your own.">
+  <title>Fieldwork — your Acadia programming workshop</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/vendor/leaflet.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workshop</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/" aria-label="Fieldwork home">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 34 18 8l8 15 5-8 10 19H4Z"/><path d="m12 34 8-14 7 14m-5-6 5-5m4 11 4-7"/></svg>
+      <span>fieldwork<span class="brand-dot">.</span><small>A LITTLE FURTHER, EVERY DAY</small></span>
+    </a>
+    <div class="edition"><span class="tiny-dot"></span> ACADIA EDITION <span>01</span></div>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-view="learn"><span class="nav-icon">⌘</span> The workshop <span class="nav-arrow">↗</span></button>
+      <button class="nav-item" data-view="explore"><span class="nav-icon">⌁</span> Trail explorer</button>
+      <button class="nav-item" data-view="journal"><span class="nav-icon">▤</span> Field journal</button>
+      <button class="nav-item" data-action="path"><span class="nav-icon">⋮</span> Learning path</button>
+      <button class="nav-item" data-view="guide"><span class="nav-icon">⊙</span> Field guide</button>
+    </nav>
+    <section class="sidebar-progress">
+      <span class="eyebrow">YOUR OWN PACE</span>
+      <div class="progress-heading"><span>A growing toolkit</span><strong id="progressCount">0 / 14</strong></div>
+      <div class="progress-track"><span id="progressBar"></span></div>
+      <p>Working features, not perfect code.<br>No streaks. No catching up.</p>
+      <button class="text-link light" data-action="path">See your learning path <span>→</span></button>
+    </section>
+    <div class="sidebar-bottom">
+      <svg viewBox="0 0 200 80" class="contours" aria-hidden="true"><path d="M-10 65C20 0 50 100 85 35S140 5 210 20M-10 75C20 10 50 110 85 45S140 15 210 30M-10 55C20-10 50 90 85 25S140-5 210 10M-10 45C20-20 50 80 85 15S140-15 210 0"/></svg>
+      <span class="local-badge"><span class="tiny-dot"></span> Your work stays local</span>
+      <p>Built for curiosity.<br>Best paired with time outside.</p>
+    </div>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <header class="topbar">
+      <button class="icon-button mobile-menu" id="menuButton" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="breadcrumb"><span>YOUR PERSONAL PROGRAMMING LAB</span><span class="breadcrumb-slash">/</span><strong id="viewLabel">The workshop</strong></div>
+      <div class="topbar-actions"><span id="saveStatus" class="save-status" role="status">Connecting…</span><button class="button guide-button" data-action="tutor"><span>✧</span> Ask your guide</button></div>
+    </header>
+
+    <div id="bootError" class="notice error" hidden></div>
+    <section id="learnView" class="view">
+      <header class="page-intro">
+        <div><p class="eyebrow">REAL TRAILS. REAL CODE. YOUR OWN WAY.</p><h1>A little code.<br><em>A longer trail.</em></h1></div>
+        <p class="intro-note">Build a hiking companion you’ll actually use.<br>One small, working feature at a time.<span>44.3206° N &nbsp; 68.2532° W · ACADIA, MAINE</span></p>
+      </header>
+      <div class="lesson-ribbon">
+        <button id="lessonPrevious" class="icon-button" aria-label="Previous mission">←</button>
+        <span class="lesson-ribbon-label" id="chapterLabel">01 · Trail essentials</span>
+        <span id="lessonPosition" class="muted">MISSION 01 OF 14</span>
+        <button class="text-link" data-action="path">All missions <span>↗</span></button>
+        <button id="lessonNext" class="icon-button" aria-label="Next mission">→</button>
+      </div>
+      <div class="workbench">
+        <div class="coding-column">
+          <section class="mission-card">
+            <div class="section-kicker"><span class="number-label" id="missionNumber">01</span><span>THE NEXT SMALL STEP</span><span id="missionComplete" class="complete-label" hidden>✓ Checked</span></div>
+            <h2 id="missionTitle">Preparing your first mission…</h2>
+            <p id="missionOutcome" class="mission-outcome"></p>
+            <div class="concepts" id="concepts"></div>
+            <details class="lesson-explanation" id="explanation"><summary>Understand the idea <span>+</span></summary><div id="explanationText"></div><p id="pythonNote" class="notice" hidden></p></details>
+            <ol class="mission-steps" id="missionSteps"></ol>
+          </section>
+          <section class="editor-card" aria-label="Code editor">
+            <div class="editor-toolbar"><div class="file-name"><span class="tiny-dot"></span><span id="fileName">trail_distance.cpp</span></div><div class="language-switch" role="group" aria-label="Programming language"><button data-language="cpp" class="active" aria-pressed="true">C++</button><button data-language="python" aria-pressed="false">Python</button></div></div>
+            <div class="editor-body">
+              <pre id="lineNumbers" class="line-numbers" aria-hidden="true">1</pre>
+              <div class="code-area"><pre id="highlight" class="code-highlight" aria-hidden="true"></pre><textarea id="codeEditor" aria-label="Your code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
+            </div>
+            <div class="editor-bottom"><span id="draftStatus">A safe place to experiment</span><span>⌘ / Ctrl + Enter to run</span></div>
+            <div class="editor-controls"><button class="button primary" id="runButton" disabled><span>▶</span> Run your code</button><button class="button danger" id="stopButton" hidden>■ Stop</button><button class="text-link" id="hintButton">A small hint <span>↗</span></button><button class="icon-button" id="editorMenuButton" aria-label="Show checkpoint and reset tools" aria-expanded="false">⋯</button></div>
+            <div class="editor-tools" id="editorTools" hidden><button class="button secondary" id="checkpointButton">Restore last working code</button><button class="button secondary" id="resetButton">Reset this draft</button></div>
+          </section>
+          <details class="supplied-tools"><summary>Supplied tools &amp; types <span>↗</span></summary><p>The app supplies these declarations. Focus on your function first; you can investigate the scaffolding later.</p><pre id="suppliedCode"></pre></details>
+          <section id="results" class="results-card" aria-live="polite">
+            <div class="results-title"><span class="eyebrow">EXPERIMENT LOG</span><span id="resultBadge" class="result-badge">Ready when you are</span></div>
+            <p id="resultMessage">Make a prediction. Change something. See what happens.</p>
+            <ul id="checkResults" class="check-results"></ul>
+            <pre id="compilerOutput" hidden></pre>
+            <div id="completionPanel" class="completion-panel" hidden><p><strong>That feature works.</strong> You can stop here, or explore a little further.</p><label for="reflection">Your own reflection—not a grade</label><select id="reflection"><option value="practicing">I’m still practicing</option><option value="independent">I can explain this independently</option><option value="transferred">I’ve applied it in another problem</option></select><details><summary>Optional: try it somewhere new</summary><p id="transferTask"></p></details><button class="button primary" id="continueButton">Next small step →</button></div>
+          </section>
+        </div>
+        <div class="field-column">
+          <section class="map-card" id="mapCard">
+            <div class="map-heading"><div><span class="eyebrow">YOUR FIELD SITE</span><h2>Acadia National Park <span>↗</span></h2></div><span class="map-coordinate">MAINE, USA</span></div>
+            <div class="map-wrap"><div id="map" aria-label="Interactive Acadia trail map"></div><div class="map-tag"><span class="tiny-dot"></span> REAL NPS TRAIL GEOMETRY</div><button id="fitMap" class="map-fit" aria-label="Fit selected trail to map">⌖</button><div class="map-fallback" id="mapFallback" hidden>Map library unavailable. Your trail data and lessons are still available below.</div></div>
+            <div class="map-controls"><label for="trailSelect">Explore a familiar place</label><select id="trailSelect" aria-label="Selected trail"></select></div>
+            <div class="trail-stats"><div><span class="stat-label">REFERENCE MAP LENGTH</span><strong id="trailDistance">—<small> km</small></strong></div><div><span class="stat-label">YOUR CODE’S RESULT</span><strong id="codeDistance" class="awaiting">Waiting for your code</strong></div></div>
+            <p class="geometry-note" id="geometryNote">Map geometry length is not an official hike mileage. Check current NPS conditions.</p>
+            <div class="map-footer"><label><input type="checkbox" id="basemapToggle" checked> Online base map</label><a id="exportGpx" href="#">Export GPX ↗</a><button class="text-link" id="noteTrailButton">Add a field note ↗</button></div>
+          </section>
+          <section class="live-feature panel" id="liveFeature" hidden><p class="eyebrow">YOUR TOOL, TAKING SHAPE</p><h3 id="liveFeatureTitle"></h3><p id="liveFeatureText"></p><p class="fine-print" id="liveFeatureSource"></p><button class="button primary" id="useRecommendations" hidden>Use my trail finder →</button></section>
+          <section class="weather-card"><div class="card-heading"><div><p class="eyebrow">A WINDOW ON THE OUTSIDE</p><h3>Destination weather</h3></div><button class="button secondary" id="weatherButton">Load forecast ↗</button></div><div id="weatherContent"><p class="muted">Bring real forecast data into your project. Nothing to configure.</p></div><p class="fine-print">Forecast for a grid point near the selected trail, not conditions along the whole route. Never a “safe to hike” verdict. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather by Open-Meteo ↗</a></p></section>
+          <aside class="field-note"><span class="field-note-icon">✳</span><div><strong>A useful little distinction</strong><p>You don’t need to understand every line today. Make one thing work, then build on what you know.</p></div></aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="exploreView" class="view" hidden>
+      <header class="page-intro"><div><p class="eyebrow">SOMEWHERE WORTH EXPLORING</p><h1>Your next<br><em>day outside.</em></h1></div><p class="intro-note">Real Acadia trails, and room for your own.<br>Planning and discovery—not live navigation.</p></header>
+      <div class="explore-layout"><section class="panel"><label class="field-label" for="trailSearch">Find a trail</label><input id="trailSearch" type="search" placeholder="Jordan Pond, Ocean Path…"><label class="field-label" for="maxDistance">Maximum mapped length <span id="maxDistanceLabel">Any length</span></label><input id="maxDistance" type="range" min="0" max="30" value="30"><p class="fine-print">Mapped segments can be disconnected and may not form a complete hike.</p><div id="recommendationNotice" class="notice" hidden>Your saved trail-finder result is active (5 km maximum). Re-run the capstone to include newly imported routes. <button id="clearRecommendations" class="text-link">Show all trails</button></div><div id="trailList" class="trail-list"></div></section><div id="exploreMapSlot"></div></div>
+      <section class="panel import-panel"><div><p class="eyebrow">MAKE THIS YOUR OWN</p><h3>Bring a trail with you</h3><p>Import a GPX track or route. It stays in your local app; no account or upload service.</p></div><label class="button secondary file-button">Import GPX <input type="file" id="gpxInput" accept=".gpx,application/gpx+xml"></label><div id="importMessage" role="status"></div></section>
+    </section>
+
+    <section id="journalView" class="view" hidden>
+      <header class="page-intro"><div><p class="eyebrow">SOME THINGS ARE WORTH KEEPING</p><h1>Notes from<br><em>the field.</em></h1></div><button class="button primary" id="newNoteButton">+ New field note</button></header>
+      <p class="journal-intro">Plans, packing lists, observations, or a good day outside. Yours alone, saved locally.</p>
+      <div id="journalEntries" class="journal-grid"></div>
+    </section>
+
+    <section id="guideView" class="view" hidden>
+      <header class="page-intro"><div><p class="eyebrow">A FEW THINGS TO KNOW</p><h1>Less setup.<br><em>More discovery.</em></h1></div></header>
+      <div class="guide-grid">
+        <article class="panel"><p class="eyebrow">01 · HOW THIS WORKS</p><h2>A tool that grows with you</h2><p>The interface, map, and geographic calculations are supplied. You write real C++20 or Python functions, run authored checks, and gradually take on more of the application.</p><p>Start in C++ if that supports your coursework. Python is an optional companion, not a second requirement. All missions are open; skip familiar material.</p><p>Distance and unit missions run against the selected real trail. Filters and the capstone use the real trail library. Elevation and weather use your imported/loaded data when available, otherwise clearly labeled practice inputs. Other missions are checked building blocks—not silently installed app plugins.</p><button class="button secondary" data-action="path">Browse the learning path ↗</button><button class="button secondary" data-action="sandbox">Open coding sandbox ↗</button></article>
+        <article class="panel"><p class="eyebrow">02 · NO PERFECT VERSION REQUIRED</p><h2>Working is a finish line</h2><p>Passing checks saves a working checkpoint. Later mistakes do not remove it. Drafts autosave separately. A checked mission is not a claim of mastery; your private reflection is up to you.</p><p>Hints, worked solutions, and optional transfer problems are always available. There are no streaks, grades, locked lessons, or parent reports.</p><p>Next independent projects: connect your filter to the explorer, draw an elevation chart for an imported GPX, implement a packing-list model, or design a new trip comparison.</p></article>
+        <article class="panel"><p class="eyebrow">03 · YOUR DATA &amp; YOUR TUTOR</p><h2>Local by default</h2><p>Code, journal entries, imported GPX files, and progress live in a local Docker volume. Base-map requests go to OpenStreetMap; forecast requests send the selected trail’s approximate center to Open-Meteo.</p><p>The built-in guide uses authored explanations and hints; it is not a general AI. Optional cloud chat requires your own API key and an explicit switch before sending current code, checks, and recent chat. Journal entries and GPX coordinates are not included in tutor requests.</p><a class="button secondary" href="/api/export">Download a backup ↗</a><label class="button secondary file-button">Merge a backup <input type="file" id="backupInput" accept=".json,application/json"></label><p id="backupMessage" role="status" class="fine-print">Backups merge without overwriting existing work. Imported checkpoints retain your reflection and are labeled “restored” until checked again.</p></article>
+        <article class="panel"><p class="eyebrow">04 · KNOW WHAT THE MAP CAN’T TELL YOU</p><h2>Sources &amp; boundaries</h2><p id="sourceSummary">Trail geometry: National Park Service public GIS snapshot.</p><p>Lengths are sums of map segments, not official route mileages. Segments with the same name may not form a continuous route. No trail condition, difficulty, opening, or suitability is inferred. The bundled data has no elevations.</p><ul class="source-links"><li><a href="https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_Trails_Geographic/FeatureServer/0" target="_blank" rel="noopener">NPS source dataset ↗</a></li><li><a href="https://www.nps.gov/acad/planyourvisit/conditions.htm" target="_blank" rel="noopener">Current Acadia conditions &amp; alerts ↗</a></li><li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors ↗</a></li><li><a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Open-Meteo terms &amp; attribution ↗</a></li><li><a href="/vendor/LICENSE" target="_blank">Leaflet open-source license ↗</a></li></ul><p>This first version is a learning, planning, and journaling tool—not an offline navigation product. Bring appropriate maps and equipment outdoors.</p></article>
+      </div>
+    </section>
+    <footer class="page-footer"><span>FIELDWORK <span>×</span> ACADIA</span><p>Go at your own pace. Then go outside.</p><button class="text-link" data-view="guide">About your workshop ↗</button></footer>
+  </main>
+
+  <dialog id="pathDialog" class="path-dialog"><header class="dialog-header"><div><p class="eyebrow">NO LOCKED DOORS</p><h2>Your learning path</h2></div><button class="icon-button" data-close="pathDialog" aria-label="Close learning path">×</button></header><p class="muted">Start where you are. Checks record working behavior; reflection records how you feel about it.</p><div id="pathList"></div><div class="sandbox-link"><strong>Have a question of your own?</strong><p>Write a standalone program in a separate notebook. No checks, no score.</p><button class="button secondary" data-action="sandbox">Open coding sandbox ↗</button></div></dialog>
+  <dialog id="tutorDialog" class="tutor-dialog"><header class="dialog-header"><div><p class="eyebrow">A LITTLE HELP ALONG THE WAY</p><h2>Your field guide <span>✧</span></h2></div><button class="icon-button" data-close="tutorDialog" aria-label="Close tutor">×</button></header><p id="tutorMode" class="tutor-mode">Built-in guide · works without an API key</p><label class="cloud-toggle" id="cloudToggleLabel" hidden><input type="checkbox" id="cloudConsent"> Use cloud AI for this conversation<small>Sends current code, check results, and recent chat to OpenAI. API charges may apply. No journal or route coordinates.</small></label><div id="chatMessages" class="chat-messages" role="log" aria-live="polite"></div><div class="hint-actions"><button class="button secondary" id="drawerHint">Small hint</button><button class="button secondary" id="solutionButton">Worked solution</button><button class="text-link" id="practiceButton">Try a transfer problem ↗</button></div><form id="chatForm"><label class="sr-only" for="chatInput">Ask a programming question</label><textarea id="chatInput" rows="3" placeholder="What is this error trying to tell me?"></textarea><button class="button primary" id="sendChatButton">Ask your guide ↗</button></form></dialog>
+  <dialog id="noteDialog" class="note-dialog"><header class="dialog-header"><div><p class="eyebrow">KEEP A LITTLE OF THE DAY</p><h2 id="noteDialogTitle">New field note</h2></div><button class="icon-button" data-close="noteDialog" aria-label="Close field note">×</button></header><form id="noteForm"><input id="noteId" type="hidden"><label for="noteTitle">Title</label><input id="noteTitle" maxlength="120" required placeholder="An afternoon around Jordan Pond"><div class="form-row"><div><label for="noteDate">Date</label><input id="noteDate" type="date" required></div><div><label for="noteTrail">Trail (optional)</label><select id="noteTrail"></select></div></div><label for="noteText">Plans, observations, and things to remember</label><textarea id="noteText" rows="5" maxlength="12000" placeholder="What would you like to remember?"></textarea><label for="notePacking">Packing list</label><textarea id="notePacking" rows="3" maxlength="6000" placeholder="Water&#10;Rain shell&#10;Headlamp"></textarea><p class="fine-print">One item per line. Your checklist appears with the saved note.</p><button class="button primary" type="submit">Save field note →</button><p id="noteError" class="error" role="status"></p></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

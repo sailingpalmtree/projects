@@ -1,0 +1,11 @@
+{
+  "app_dir": "{repo_root}/acadia_trail_lab",
+  "cwd": "{app_dir}",
+  "base_url": "http://127.0.0.1:8766",
+  "start_command": ["docker", "compose", "-p", "fieldwork-acadia-e2e", "up", "--no-build"],
+  "env": {"FIELDWORK_PORT": "8766"},
+  "scenario_dir": "{manifest_dir}/scenarios",
+  "default_out_dir": "{app_dir}/.workspace/browser",
+  "startup_timeout_ms": 60000,
+  "step_timeout_ms": 15000
+}

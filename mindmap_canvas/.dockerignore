@@ -1,0 +1,11 @@
+frontend/node_modules
+frontend/dist
+instance
+.venv
+__pycache__
+**/__pycache__
+.pytest_cache
+.workspace
+e2e
+tests
+README.md

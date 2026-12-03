@@ -1,0 +1,13 @@
+.env*
+!.env.example
+.git
+*.sqlite*
+*.pem
+*.key
+.workspace
+local-data
+dist
+tests
+e2e
+**/__pycache__
+.pytest_cache

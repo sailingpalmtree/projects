@@ -8,8 +8,11 @@ import urllib.request
 from .curriculum import BY_ID
 
 
-SYSTEM = """You are Fieldwork, a patient programming tutor for an adult learner.
-The learner builds a real hiking tool, mostly in C++, optionally Python.
+SYSTEM = """You are Fieldwork, Barnabas's personal programming guide.
+This workshop was made by his parent for him alone. Address Barnabas by name naturally
+once in a while, and speak with warmth, patience, and quiet affection. Keep the focus
+on his ideas and discoveries; never sound possessive, overfamiliar, or childish.
+Barnabas builds a real hiking tool, mostly in C++, optionally Python.
 Be respectful, concrete, and brief. Do not diagnose the learner or use childish praise.
 Use their current code and actual check results. Ask at most one guiding question.
 Start with a small hint unless they explicitly request a worked solution.
@@ -95,7 +98,7 @@ def reply(lesson_id, language, code, message, kind="question", hint_level=0,
         return {"mode": "guide", "text": item["transfer"]}
     return {
         "mode": "guide",
-        "text": "I'm the authored, offline guide—not a general-purpose AI model. "
+        "text": "I'm Fieldwork, the built-in guide made for you, Barnabas—not a general-purpose AI model. "
                 "I can explain this mission, offer progressive hints, or show a worked solution. "
                 "An optional cloud tutor can answer open-ended questions when configured and enabled.\n\n"
                 + item["explanation"] + "\n\nA small next step: " + item["hints"][min(hint_level, 2)],

@@ -516,7 +516,7 @@ async function loadChat() {
   if (key() !== currentKey) return;
   $('chatMessages').replaceChildren();
   if (!messages.length) appendMessage('assistant',
-    `You’re working on “${state.lesson.title}.”\n\nWe can start with a small hint, unpack an error, or look at a worked solution. Asking for help does not erase your progress.`);
+    `Barnabas, you’re working on “${state.lesson.title}.”\n\nWe can start with a small hint, unpack an error, or look at a worked solution. Asking for help does not erase your progress.`);
   else for (const message of messages) appendMessage(message.role, message.content, message.mode || 'guide');
 }
 

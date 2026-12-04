@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#173e35">
-  <meta name="description" content="A personal programming workshop built around real Acadia trails. Learn C++ and Python by making a hiking tool of your own.">
-  <title>Fieldwork — your Acadia programming workshop</title>
+  <meta name="description" content="A programming workshop made for Barnabas, built around real Acadia trails. Learn C++ and Python by making a hiking tool of your own.">
+  <title>Fieldwork — Barnabas’s Acadia workshop</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/vendor/leaflet.css">
   <link rel="stylesheet" href="/app.css">
@@ -15,9 +15,9 @@
 <body>
   <a class="skip-link" href="#main">Skip to workshop</a>
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="/" aria-label="Fieldwork home">
+    <a class="brand" href="/" aria-label="Fieldwork, Barnabas’s workshop">
       <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 34 18 8l8 15 5-8 10 19H4Z"/><path d="m12 34 8-14 7 14m-5-6 5-5m4 11 4-7"/></svg>
-      <span>fieldwork<span class="brand-dot">.</span><small>A LITTLE FURTHER, EVERY DAY</small></span>
+      <span>fieldwork<span class="brand-dot">.</span><small>MADE FOR BARNABAS, WITH LOVE</small></span>
     </a>
     <div class="edition"><span class="tiny-dot"></span> ACADIA EDITION <span>01</span></div>
     <nav aria-label="Main navigation">
@@ -28,7 +28,7 @@
       <button class="nav-item" data-view="guide"><span class="nav-icon">⊙</span> Field guide</button>
     </nav>
     <section class="sidebar-progress">
-      <span class="eyebrow">YOUR OWN PACE</span>
+      <span class="eyebrow">BARNABAS’S OWN PACE</span>
       <div class="progress-heading"><span>A growing toolkit</span><strong id="progressCount">0 / 14</strong></div>
       <div class="progress-track"><span id="progressBar"></span></div>
       <p>Working features, not perfect code.<br>No streaks. No catching up.</p>
@@ -44,15 +44,15 @@
   <main id="main" tabindex="-1">
     <header class="topbar">
       <button class="icon-button mobile-menu" id="menuButton" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-      <div class="breadcrumb"><span>YOUR PERSONAL PROGRAMMING LAB</span><span class="breadcrumb-slash">/</span><strong id="viewLabel">The workshop</strong></div>
+      <div class="breadcrumb"><span>BARNABAS’S PERSONAL PROGRAMMING LAB</span><span class="breadcrumb-slash">/</span><strong id="viewLabel">The workshop</strong></div>
       <div class="topbar-actions"><span id="saveStatus" class="save-status" role="status">Connecting…</span><button class="button guide-button" data-action="tutor"><span>✧</span> Ask your guide</button></div>
     </header>
 
     <div id="bootError" class="notice error" hidden></div>
     <section id="learnView" class="view">
       <header class="page-intro">
-        <div><p class="eyebrow">REAL TRAILS. REAL CODE. YOUR OWN WAY.</p><h1>A little code.<br><em>A longer trail.</em></h1></div>
-        <p class="intro-note">Build a hiking companion you’ll actually use.<br>One small, working feature at a time.<span>44.3206° N &nbsp; 68.2532° W · ACADIA, MAINE</span></p>
+        <div><p class="eyebrow">BARNABAS, THIS LITTLE WORKSHOP IS YOURS.</p><h1>A little code.<br><em>A longer trail.</em></h1></div>
+        <p class="intro-note">Build a hiking companion for your own days outside, Barnabas.<br>One small, working feature at a time.<span>44.3206° N &nbsp; 68.2532° W · ACADIA, MAINE</span></p>
       </header>
       <div class="lesson-ribbon">
         <button id="lessonPrevious" class="icon-button" aria-label="Previous mission">←</button>
@@ -127,11 +127,11 @@
         <article class="panel"><p class="eyebrow">04 · KNOW WHAT THE MAP CAN’T TELL YOU</p><h2>Sources &amp; boundaries</h2><p id="sourceSummary">Trail geometry: National Park Service public GIS snapshot.</p><p>Lengths are sums of map segments, not official route mileages. Segments with the same name may not form a continuous route. No trail condition, difficulty, opening, or suitability is inferred. The bundled data has no elevations.</p><ul class="source-links"><li><a href="https://mapservices.nps.gov/arcgis/rest/services/NationalDatasets/NPS_Public_Trails_Geographic/FeatureServer/0" target="_blank" rel="noopener">NPS source dataset ↗</a></li><li><a href="https://www.nps.gov/acad/planyourvisit/conditions.htm" target="_blank" rel="noopener">Current Acadia conditions &amp; alerts ↗</a></li><li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors ↗</a></li><li><a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Open-Meteo terms &amp; attribution ↗</a></li><li><a href="/vendor/LICENSE" target="_blank">Leaflet open-source license ↗</a></li></ul><p>This first version is a learning, planning, and journaling tool—not an offline navigation product. Bring appropriate maps and equipment outdoors.</p></article>
       </div>
     </section>
-    <footer class="page-footer"><span>FIELDWORK <span>×</span> ACADIA</span><p>Go at your own pace. Then go outside.</p><button class="text-link" data-view="guide">About your workshop ↗</button></footer>
+    <footer class="page-footer"><span>FIELDWORK <span>×</span> ACADIA</span><p>Made for Barnabas. Go at your own pace, then go outside.</p><button class="text-link" data-view="guide">About your workshop ↗</button></footer>
   </main>
 
   <dialog id="pathDialog" class="path-dialog"><header class="dialog-header"><div><p class="eyebrow">NO LOCKED DOORS</p><h2>Your learning path</h2></div><button class="icon-button" data-close="pathDialog" aria-label="Close learning path">×</button></header><p class="muted">Start where you are. Checks record working behavior; reflection records how you feel about it.</p><div id="pathList"></div><div class="sandbox-link"><strong>Have a question of your own?</strong><p>Write a standalone program in a separate notebook. No checks, no score.</p><button class="button secondary" data-action="sandbox">Open coding sandbox ↗</button></div></dialog>
-  <dialog id="tutorDialog" class="tutor-dialog"><header class="dialog-header"><div><p class="eyebrow">A LITTLE HELP ALONG THE WAY</p><h2>Your field guide <span>✧</span></h2></div><button class="icon-button" data-close="tutorDialog" aria-label="Close tutor">×</button></header><p id="tutorMode" class="tutor-mode">Built-in guide · works without an API key</p><label class="cloud-toggle" id="cloudToggleLabel" hidden><input type="checkbox" id="cloudConsent"> Use cloud AI for this conversation<small>Sends current code, check results, and recent chat to OpenAI. API charges may apply. No journal or route coordinates.</small></label><div id="chatMessages" class="chat-messages" role="log" aria-live="polite"></div><div class="hint-actions"><button class="button secondary" id="drawerHint">Small hint</button><button class="button secondary" id="solutionButton">Worked solution</button><button class="text-link" id="practiceButton">Try a transfer problem ↗</button></div><form id="chatForm"><label class="sr-only" for="chatInput">Ask a programming question</label><textarea id="chatInput" rows="3" placeholder="What is this error trying to tell me?"></textarea><button class="button primary" id="sendChatButton">Ask your guide ↗</button></form></dialog>
+  <dialog id="tutorDialog" class="tutor-dialog"><header class="dialog-header"><div><p class="eyebrow">A LITTLE HELP ALONG THE WAY</p><h2>Your field guide <span>✧</span></h2></div><button class="icon-button" data-close="tutorDialog" aria-label="Close tutor">×</button></header><p id="tutorMode" class="tutor-mode">Built-in guide for Barnabas · works without an API key</p><label class="cloud-toggle" id="cloudToggleLabel" hidden><input type="checkbox" id="cloudConsent"> Use cloud AI for this conversation<small>Sends current code, check results, and recent chat to OpenAI. API charges may apply. No journal or route coordinates.</small></label><div id="chatMessages" class="chat-messages" role="log" aria-live="polite"></div><div class="hint-actions"><button class="button secondary" id="drawerHint">Small hint</button><button class="button secondary" id="solutionButton">Worked solution</button><button class="text-link" id="practiceButton">Try a transfer problem ↗</button></div><form id="chatForm"><label class="sr-only" for="chatInput">Ask a programming question</label><textarea id="chatInput" rows="3" placeholder="What is this error trying to tell me?"></textarea><button class="button primary" id="sendChatButton">Ask your guide ↗</button></form></dialog>
   <dialog id="noteDialog" class="note-dialog"><header class="dialog-header"><div><p class="eyebrow">KEEP A LITTLE OF THE DAY</p><h2 id="noteDialogTitle">New field note</h2></div><button class="icon-button" data-close="noteDialog" aria-label="Close field note">×</button></header><form id="noteForm"><input id="noteId" type="hidden"><label for="noteTitle">Title</label><input id="noteTitle" maxlength="120" required placeholder="An afternoon around Jordan Pond"><div class="form-row"><div><label for="noteDate">Date</label><input id="noteDate" type="date" required></div><div><label for="noteTrail">Trail (optional)</label><select id="noteTrail"></select></div></div><label for="noteText">Plans, observations, and things to remember</label><textarea id="noteText" rows="5" maxlength="12000" placeholder="What would you like to remember?"></textarea><label for="notePacking">Packing list</label><textarea id="notePacking" rows="3" maxlength="6000" placeholder="Water&#10;Rain shell&#10;Headlamp"></textarea><p class="fine-print">One item per line. Your checklist appears with the saved note.</p><button class="button primary" type="submit">Save field note →</button><p id="noteError" class="error" role="status"></p></form></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
 </body>

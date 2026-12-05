@@ -14,3 +14,23 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--paper);c
 .live-feature{margin-top:17px;padding:18px;background:#e9efdf}.live-feature .eyebrow{font-size:7px}.live-feature h3{font-size:17px;margin-bottom:9px}.live-feature p{font-size:11px}.live-feature .fine-print{font-size:8px;margin-bottom:0}.live-feature .button{font-size:10px;margin-top:12px}.sandbox-link{border-top:1px solid var(--line);padding-top:20px;margin-top:22px;font-size:12px}.sandbox-link p{font-size:11px;color:var(--muted);margin:7px 0 15px}
 .sidebar{overflow-y:auto}.sidebar-progress{flex-shrink:0}.sidebar-bottom{flex-shrink:0}
 @media(max-height:850px){.sidebar-progress{margin-top:24px;padding-top:17px;padding-bottom:17px}.sidebar-bottom .contours,.sidebar-bottom p{display:none}.sidebar-bottom{padding-top:18px}.sidebar nav{gap:5px;margin-top:21px}}
+
+/* Keep the first workshop screen calm and readable; code remains monospaced. */
+#learnView h1,
+#learnView h1 em{font-family:var(--sans);font-size:36px;font-weight:650;letter-spacing:-1.2px;color:var(--ink)}
+#learnView .page-intro{margin-bottom:20px}
+#learnView .intro-note{font-size:14px;line-height:1.6;margin:0;max-width:300px}
+#learnView .intro-note span{font-size:11px;letter-spacing:.04em;margin-top:10px}
+#learnView .concepts{display:none}
+#learnView .section-kicker{font-size:11px;letter-spacing:.04em}
+#learnView .mission-card h2{font-size:25px;letter-spacing:-.4px}
+#learnView .mission-outcome{font-size:14px;line-height:1.6}
+#learnView .mission-steps li{font-size:14px;line-height:1.55;margin-bottom:10px}
+#learnView .lesson-explanation{font-size:13px;line-height:1.65}
+#learnView .lesson-ribbon .muted{font-size:11px;letter-spacing:.02em}
+#learnView .map-heading .eyebrow,
+#learnView .stat-label{font-size:10px;letter-spacing:.04em}
+#learnView .map-controls label,
+#learnView .geometry-note,
+#learnView .map-footer{font-size:11px}
+#learnView .page-intro .eyebrow{display:none}

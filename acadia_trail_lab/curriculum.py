@@ -51,8 +51,8 @@ def lesson(id, chapter, title, outcome, concepts, explanation, steps,
 
 LESSONS = [
     lesson(
-        "trail-distance", "01 · Trail essentials", "Every trail starts with a small step",
-        "Turn real Acadia map segments into a total distance.",
+        "trail-distance", "01 · Trail essentials", "Measure a trail",
+        "Add up the measured segments of a trail.",
         ["Functions", "Loops", "Vectors"],
         "A mapped trail is a series of points. The app already measures the distance "
         "between each pair of neighboring points in kilometres. Your function adds "
@@ -62,9 +62,10 @@ LESSONS = [
         "A range-based loop visits each value once. "
         "Keep a running total outside the loop, and return it after the loop finishes. "
         "There is no UI code to write.",
-        ["Read the function and predict what it currently returns.",
-         "Create a total starting at zero. Add each segment to it.",
-         "Return the total, then run your checks. Try a different trail on the map."],
+        ["Predict the total for the sample segments.",
+         "Keep a running total as you visit each segment.",
+         "Return the total and run the checks.",
+         "Choose another Acadia trail. Compare its total with your prediction."],
         """double total_distance(const std::vector<double>& segments) {
     double total = 0.0;
     for (double segment : segments) {
@@ -93,7 +94,7 @@ LESSONS = [
         ["The current loop reads each segment but never changes total.",
          "Inside the loop, update total using its old value and segment.",
          "The update can be written total += segment; in C++, or total += segment in Python."],
-        "Without copying this function, write one that totals the prices in a shopping basket.",
+        "Make a second function that counts how many segments are longer than 0.5 km. Try it on two trails."
     ),
     lesson(
         "miles", "01 · Trail essentials", "Speak your own units",
@@ -103,8 +104,10 @@ LESSONS = [
         "in kilometres and the output is miles. One mile is 1.609344 kilometres.\n\n"
         "Write down the units before choosing multiplication or division. "
         "A kilometre is shorter than a mile, so the number of miles should be smaller.",
-        ["Use the conversion factor 1.609344.", "Return a number; leave display formatting to the app.",
-         "Check zero as well as a positive distance."],
+        ["Use 1.609344 kilometres for each mile.",
+         "Return the converted number; the app handles display.",
+         "Run the checks, including the zero-distance case.",
+         "Choose a trail and estimate its miles before checking the result."],
         "double to_miles(double kilometres) {\n    return 0.0;\n}",
         "def to_miles(kilometres):\n    return 0.0",
         "double to_miles(double kilometres) { return kilometres / 1.609344; }",
@@ -125,8 +128,10 @@ LESSONS = [
         "the limit. 'At most' includes a trail exactly at the limit.\n\n"
         "The checks below use small practice distances, not official recommended hikes. "
         "The same function shape works on a real trail library.",
-        ["Start a counter at zero.", "Visit each distance; increment only when it is <= limit.",
-         "Return the count, not the distance."],
+        ["Start a count at zero.",
+         "For each distance within the limit, add one.",
+         "Return the count and run the checks.",
+         "Try a new distance limit. Which trails would make your afternoon shortlist?"],
         "int count_trails(const std::vector<double>& distances, double limit) {\n    return 0;\n}",
         "def count_trails(distances, limit):\n    return 0",
         """int count_trails(const std::vector<double>& distances, double limit) {
@@ -141,7 +146,7 @@ LESSONS = [
         ["This is the same traversal pattern as summing segments, but the update is conditional.",
          "Compare distance <= limit, not distance < limit.",
          "Increment count only inside that condition, then return count after the loop."],
-        "Change a copy of your function to return matching distances instead of a count.",
+        "Build a second version that returns the matching distances in order from shortest to longest."
     ),
     lesson(
         "elevation", "02 · Understand the terrain", "Count the climbing, not the descent",

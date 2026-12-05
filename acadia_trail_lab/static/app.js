@@ -117,12 +117,13 @@ function renderLesson(item, {recover = false} = {}) {
   state.lastResult = null;
   $('cloudConsent').checked = false;
   $('tutorMode').textContent = 'Built-in guide · works without an API key';
+  $('weatherCard').hidden = item.id !== 'weather-window';
   state.change += 1;
   const index = state.data.lessons.indexOf(item);
   const sandbox = item.kind === 'sandbox';
   $('missionNumber').textContent = sandbox ? '↗' : String(index + 1).padStart(2, '0');
   $('chapterLabel').textContent = item.chapter;
-  $('lessonPosition').textContent = sandbox ? 'YOUR OWN EXPERIMENTS' : `MISSION ${String(index + 1).padStart(2, '0')} OF ${state.data.lessons.length}`;
+  $('lessonPosition').textContent = sandbox ? 'OPEN NOTEBOOK' : `${String(index + 1).padStart(2, '0')} / ${state.data.lessons.length}`;
   $('lessonPrevious').disabled = index <= 0;
   $('lessonNext').disabled = sandbox || index === state.data.lessons.length - 1;
   $('missionTitle').textContent = item.title;
@@ -235,9 +236,11 @@ function setView(view) {
   $('viewLabel').textContent = {learn: 'The workshop', explore: 'Trail explorer', journal: 'Field journal', guide: 'Field guide'}[view];
   const weather = document.querySelector('.weather-card');
   if (view === 'explore') {
+    $('weatherCard').hidden = false;
     $('exploreMapSlot').append($('mapCard'), $('liveFeature'), weather);
     renderTrailList();
   } else if (view === 'learn') {
+    $('weatherCard').hidden = state.lesson.id !== 'weather-window';
     const column = document.querySelector('.field-column');
     column.prepend($('mapCard'), $('liveFeature'), weather);
   }

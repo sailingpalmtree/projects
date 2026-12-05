@@ -23,6 +23,8 @@ You can skip the Git steps below if you get a folder copy. Git is only one way t
 
    This puts the folder in **Downloads**, with the name **Fieldwork**. If GitHub says you don’t have access, ask me for access or use the folder-copy method above.
 
+   To get newer files later, open Terminal in the **Fieldwork** folder and run `git pull`. Then rebuild the app using the update command in step 4.
+
 ## 2. Install Docker Desktop
 
 Docker Desktop is the helper that runs Fieldwork. You don’t need to open or change any Docker settings.
@@ -41,5 +43,37 @@ Docker Desktop is the helper that runs Fieldwork. You don’t need to open or ch
 4. When it’s ready, Fieldwork should open in your browser at [http://localhost:8765](http://localhost:8765).
 
 That’s it. For another session, start Docker Desktop first, wait until it is running, then double-click **Start Fieldwork.command** again.
+
+## 4. A few useful commands
+
+These commands go into **Terminal**, while it is pointed at your Fieldwork folder. To get there, open Terminal, type `cd ` (including the space), drag the **Fieldwork** folder from Finder into the Terminal window, and press **Return**. If your folder has a different name, drag that folder instead.
+
+### Update or rebuild after you get new files
+
+If I give you an updated folder, replace the old folder with it first. If you got Fieldwork with Git, run `git pull` first. Then run:
+
+```bash
+docker compose up --build -d
+```
+
+This rebuilds and starts Fieldwork. When it finishes, refresh the browser at [http://localhost:8765](http://localhost:8765). If you still see the old page, press **Command–Shift–R**.
+
+### Start, pause, and check Fieldwork
+
+```bash
+docker compose up -d
+docker compose stop
+docker compose ps
+```
+
+`up -d` starts or resumes Fieldwork. `stop` pauses it; your saved work stays there. `ps` shows whether its parts are running. You can also double-click **Start Fieldwork.command** to start it.
+
+### Look at messages if something goes wrong
+
+```bash
+docker compose logs -f
+```
+
+This shows live messages that can help me figure out a problem. Press **Control–C** to stop watching the messages; Fieldwork itself keeps running.
 
 If anything looks confusing or you see an error, show me the message and I’ll help.

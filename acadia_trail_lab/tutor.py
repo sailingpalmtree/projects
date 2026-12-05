@@ -98,7 +98,7 @@ def reply(lesson_id, language, code, message, kind="question", hint_level=0,
         return {"mode": "guide", "text": item["transfer"]}
     return {
         "mode": "guide",
-        "text": "I'm Fieldwork, the built-in guide made for you, Barnabas—not a general-purpose AI model. "
+        "text": "I'm Fieldwork, your built-in offline guide, Barnabas—not a general-purpose AI model. "
                 "I can explain this mission, offer progressive hints, or show a worked solution. "
                 "An optional cloud tutor can answer open-ended questions when configured and enabled.\n\n"
                 + item["explanation"] + "\n\nA small next step: " + item["hints"][min(hint_level, 2)],

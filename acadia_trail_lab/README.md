@@ -21,13 +21,26 @@ required to learn, run code, or use the authored guide.
 4. Open **http://localhost:8765**.
 
 The first build downloads Ubuntu and its compiler packages; internet access is
-needed for that build. Later starts reuse the images:
+needed for that build. Later starts reuse the images.
+
+### Useful commands
+
+Run these from Terminal while it is in the project folder:
 
 ```bash
-docker compose up -d       # resume
-docker compose stop       # pause, keeping everything
-docker compose logs -f    # troubleshoot
+docker compose up --build -d  # build or update the app, then start it
+docker compose up -d          # start or resume without rebuilding
+docker compose stop           # pause; saved work stays in the Docker volume
+docker compose ps              # see whether the app containers are running
+docker compose logs -f         # view live startup or error messages
 ```
+
+After `up --build -d` finishes, refresh the browser at **http://localhost:8765**.
+If the page still looks old, do a hard refresh with **Command–Shift–R**.
+When using a Git clone, run `git pull` from the project folder to get the newest
+files, then run `docker compose up --build -d`. If you copied the folder instead,
+get the updated folder before rebuilding. Press **Ctrl–C** to stop watching logs;
+that does not stop the app.
 
 If the `.command` file lost its executable permission during transfer:
 

@@ -45,7 +45,7 @@
     <header class="topbar">
       <button class="icon-button mobile-menu" id="menuButton" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <div class="breadcrumb"><span>BARNABAS’S FIELDWORK</span><span class="breadcrumb-slash">/</span><strong id="viewLabel">The workshop</strong></div>
-      <div class="topbar-actions"><span id="saveStatus" class="save-status" role="status">Connecting…</span><button class="button guide-button" data-action="tutor" data-tooltip="Ask for a hint, an explanation, or a worked example."><span>✧</span> Ask your guide</button></div>
+      <div class="topbar-actions"><span id="saveStatus" class="save-status" role="status" data-tooltip="Drafts and progress are stored in this local Fieldwork app.">Connecting…</span><button class="button guide-button" data-action="tutor" data-tooltip="Ask for a hint, an explanation, or a worked example."><span>✧</span> Ask your guide</button></div>
     </header>
 
     <div id="bootError" class="notice error" hidden></div>
@@ -77,13 +77,13 @@
               <pre id="lineNumbers" class="line-numbers" aria-hidden="true">1</pre>
               <div class="code-area"><pre id="highlight" class="code-highlight" aria-hidden="true"></pre><textarea id="codeEditor" aria-label="Your code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div>
             </div>
-            <div class="editor-bottom"><span id="draftStatus">A safe place to experiment</span><span>⌘ / Ctrl + Enter to run</span></div>
-            <div class="editor-controls"><button class="button primary" id="runButton" disabled data-tooltip="Compile or run your code, then compare its result with the project checks."><span>▶</span> Run your code</button><button class="button danger" id="stopButton" hidden data-tooltip="Stop the current run if it is taking too long.">■ Stop</button><button class="text-link" id="hintButton" data-tooltip="Ask the guide for a small hint about this project.">A small hint <span>↗</span></button><button class="icon-button" id="editorMenuButton" aria-label="Show checkpoint and reset tools" aria-expanded="false">⋯</button></div>
+            <div class="editor-bottom"><span id="draftStatus" data-tooltip="Shows whether the current code draft has been saved.">A safe place to experiment</span><span>⌘ / Ctrl + Enter to run</span></div>
+            <div class="editor-controls"><button class="button primary" id="runButton" disabled data-tooltip="Compile or run your code, then compare its result with the project checks."><span>▶</span> Run your code</button><button class="button danger" id="stopButton" hidden data-tooltip="Stop the current run if it is taking too long.">■ Stop</button><button class="text-link" id="hintButton" data-tooltip="Ask the guide for a small hint about this project.">A small hint <span>↗</span></button><button class="icon-button" id="editorMenuButton" aria-label="Show checkpoint and reset tools" aria-expanded="false" data-tooltip="Open tools to restore a saved version or reset this draft.">⋯</button></div>
             <div class="editor-tools" id="editorTools" hidden><button class="button secondary" id="checkpointButton" data-tooltip="Replace this draft with the last version that passed checks.">Restore last working code</button><button class="button secondary" id="resetButton" data-tooltip="Restore the original starter code for this project and language.">Reset this draft</button></div>
           </section>
           <details class="supplied-tools"><summary data-tooltip="See the helper code and data types the app provides for this project.">Supplied tools &amp; types <span>↗</span></summary><p>The app supplies these declarations. Focus on your function first; you can investigate the scaffolding later.</p><pre id="suppliedCode"></pre></details>
           <section id="results" class="results-card" aria-live="polite">
-            <div class="results-title"><span class="eyebrow">EXPERIMENT LOG</span><span id="resultBadge" class="result-badge">Ready when you are</span></div>
+            <div class="results-title"><span class="eyebrow">EXPERIMENT LOG</span><span id="resultBadge" class="result-badge" data-tooltip="Shows whether this project is ready, running, or has a saved working version.">Ready when you are</span></div>
             <p id="resultMessage">Make a prediction. Change something. See what happens.</p>
             <ul id="checkResults" class="check-results"></ul>
             <pre id="compilerOutput" hidden></pre>
@@ -93,9 +93,9 @@
         <div class="field-column">
           <section class="map-card" id="mapCard">
             <div class="map-heading"><div><span class="eyebrow">ACADIA</span><h2>Choose a trail <span>↗</span></h2></div><span class="map-coordinate">MAINE, USA</span></div>
-            <div class="map-wrap"><div id="map" aria-label="Interactive Acadia trail map"></div><div class="map-tag" data-tooltip="These are mapped trail lines from the National Park Service. They are not live conditions or official hiking mileage."><span class="tiny-dot"></span> REAL NPS TRAIL GEOMETRY</div><button id="fitMap" class="map-fit" aria-label="Fit selected trail to map">⌖</button><div class="map-fallback" id="mapFallback" hidden>Map library unavailable. Your trail data and lessons are still available below.</div></div>
+            <div class="map-wrap"><div id="map" aria-label="Interactive Acadia trail map"></div><div class="map-tag" data-tooltip="These are mapped trail lines from the National Park Service. They are not live conditions or official hiking mileage."><span class="tiny-dot"></span> REAL NPS TRAIL GEOMETRY</div><button id="fitMap" class="map-fit" aria-label="Fit selected trail to map" data-tooltip="Zoom the map so the selected trail fits in view.">⌖</button><div class="map-fallback" id="mapFallback" hidden>Map library unavailable. Your trail data and lessons are still available below.</div></div>
             <div class="map-controls"><label for="trailSelect">Explore a familiar place</label><select id="trailSelect" aria-label="Selected trail" data-tooltip="Choose a trail to highlight it and use its mapped length in projects."></select></div>
-            <div class="trail-stats"><div><span class="stat-label">MAP LENGTH</span><strong id="trailDistance">—<small> km</small></strong></div><div><span class="stat-label">RESULT</span><strong id="codeDistance" class="awaiting">Waiting for your code</strong></div></div>
+            <div class="trail-stats"><div><span class="stat-label">MAP LENGTH</span><strong id="trailDistance">—<small> km</small></strong></div><div><span class="stat-label">RESULT</span><strong id="codeDistance" class="awaiting" data-tooltip="This appears after a project calculates a result for the selected trail.">Waiting for your code</strong></div></div>
             <p class="geometry-note" id="geometryNote">Map geometry length is not an official hike mileage. Check current NPS conditions.</p>
             <div class="map-footer"><label data-tooltip="Turn the background street map on or off. Trail lines remain visible."><input type="checkbox" id="basemapToggle" checked> Online base map</label><a id="exportGpx" href="#" data-tooltip="Download the selected trail as a GPX file (GPS Exchange Format) for compatible map apps.">Export GPX ↗</a><button class="text-link" id="noteTrailButton" data-tooltip="Write a field note and attach the selected trail to it.">Add a field note ↗</button></div>
           </section>

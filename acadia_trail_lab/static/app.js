@@ -2,6 +2,7 @@
 
 // Deliberately buildless: the learner edits C++/Python, not a frontend toolchain.
 const $ = (id) => document.getElementById(id);
+const FEEDBACK_SUBJECT = 'Fieldwork feedback from Barnabas';
 const state = {
   data: null, lesson: null, language: 'cpp', trail: null, view: 'learn',
   work: new Map(), map: null, base: null, selected: null, features: null,
@@ -595,6 +596,37 @@ function openTutor() {
   if (!$('tutorDialog').open) $('tutorDialog').showModal();
 }
 
+function openFeedback() {
+  const recipient = state.data?.feedback_to || '';
+  $('feedbackText').value = '';
+  $('feedbackError').textContent = '';
+  $('feedbackRecipient').textContent = recipient
+    ? `To: ${recipient} · Subject: ${FEEDBACK_SUBJECT}`
+    : 'Dad’s email address has not been set up yet. Ask Dad for help.';
+  $('openFeedbackDraft').disabled = !recipient;
+  $('feedbackDialog').showModal();
+}
+
+function feedbackBody(message) {
+  const pageNames = {learn: 'The trail tool', explore: 'Trail explorer', journal: 'Field journal', guide: 'Field guide'};
+  const lines = [
+    'Hi Dad,',
+    '',
+    'I have some feedback about Fieldwork.',
+    `Page: ${pageNames[state.view] || state.view}`,
+    `Date: ${new Date().toLocaleString()}`,
+  ];
+  if (state.view === 'learn' && state.lesson) {
+    lines.push(`Project: ${state.lesson.title}`);
+    lines.push(`Language: ${state.language === 'cpp' ? 'C++' : 'Python'}`);
+  }
+  if (['learn', 'explore', 'journal'].includes(state.view) && state.trail) {
+    lines.push(`Selected trail: ${state.trail.name}`);
+  }
+  lines.push('', 'Barnabas’s message:', message.trim(), '', 'I can attach a screenshot to this email if it would help.');
+  return lines.join('\n');
+}
+
 function openNote(entry = null) {
   $('noteId').value = entry?.id || '';
   $('noteDialogTitle').textContent = entry ? 'Edit field note' : 'New field note';
@@ -671,6 +703,7 @@ function bindEvents() {
   document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
   document.querySelectorAll('[data-action="path"]').forEach(button => button.addEventListener('click', () => { renderPath(); $('pathDialog').showModal(); }));
   document.querySelectorAll('[data-action="tutor"]').forEach(button => button.addEventListener('click', openTutor));
+  document.querySelectorAll('[data-action="feedback"]').forEach(button => button.addEventListener('click', openFeedback));
   document.querySelectorAll('[data-action="sandbox"]').forEach(button => button.addEventListener('click', () => chooseLesson('sandbox')));
   document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => $(button.dataset.close).close()));
   document.querySelectorAll('[data-language]').forEach(button => button.addEventListener('click', () => changeLanguage(button.dataset.language)));
@@ -699,6 +732,15 @@ function bindEvents() {
   $('drawerHint').addEventListener('click', () => askTutor('hint', 'Give me the next small hint.'));
   $('solutionButton').addEventListener('click', () => askTutor('solution', 'Show me a worked solution and explain how to practice it.'));
   $('practiceButton').addEventListener('click', () => askTutor('question', 'Give me a transfer practice problem.'));
+  $('feedbackForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const recipient = state.data?.feedback_to || '';
+    if (!recipient) return openFeedback();
+    const subject = encodeURIComponent(FEEDBACK_SUBJECT);
+    const body = encodeURIComponent(feedbackBody($('feedbackText').value));
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    $('feedbackDialog').close();
+  });
   $('chatForm').addEventListener('submit', event => { event.preventDefault(); askTutor(); });
   $('cloudConsent').addEventListener('change', () => {
     $('tutorMode').textContent = $('cloudConsent').checked ? 'Cloud AI enabled · code and chat leave this device' : 'Built-in guide · works without an API key';

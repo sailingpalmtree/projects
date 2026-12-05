@@ -12,6 +12,17 @@ required to learn, run code, or use the authored guide.
 1. Install and start [Docker Desktop](https://docs.docker.com/desktop/setup/install/mac-install/).
    Choose the download matching the Mac's Apple silicon or Intel processor.
 2. Copy this **entire folder** to the Mac.
+
+To enable **Feedback for Dad**, create `.env` from `.env.example` if needed, then
+set `FIELDWORK_FEEDBACK_TO` to the recipient's email address. This only tells the
+app where to address the draft; it does not configure email sending or store an
+email password. The button opens the computer's configured email app, where the
+message can be reviewed, edited, given a screenshot attachment, and sent.
+
+When `scripts/package.py` creates the portable ZIP, it copies only this feedback
+recipient setting into the package. Other `.env` values, such as API keys, stay
+out of the ZIP.
+
 3. Double-click **`Start Fieldwork.command`**, or open Terminal in this folder:
 
    ```bash

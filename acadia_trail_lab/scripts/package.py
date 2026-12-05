@@ -30,6 +30,16 @@ def main():
             if (path.is_file() and not path.is_symlink() and relative.parts[0] in ALLOWED and not secret
                 and path.resolve() != output and not any(part in EXCLUDE for part in relative.parts)):
                 archive.write(path, Path("acadia_trail_lab") / relative)
+        # The feedback recipient is not a credential. Carry only this allowlisted
+        # setting into Barnabas's archive; never package the parent's full .env.
+        env_file = ROOT / ".env"
+        if env_file.is_file():
+            for line in env_file.read_text().splitlines():
+                if line.startswith("FIELDWORK_FEEDBACK_TO="):
+                    recipient = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    if recipient and "\n" not in recipient and "\r" not in recipient:
+                        archive.writestr("acadia_trail_lab/.env", f"FIELDWORK_FEEDBACK_TO={recipient}\n")
+                    break
     print(f"Created {output} ({output.stat().st_size:,} bytes); no learner data or credentials included.")
 
 

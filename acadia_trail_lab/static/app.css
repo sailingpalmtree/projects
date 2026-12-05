@@ -37,3 +37,11 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--paper);c
 
 .ui-tooltip{position:fixed;z-index:3000;max-width:min(290px,calc(100vw - 20px));padding:9px 11px;border-radius:7px;background:#173e35;color:#fffef9;font:12px/1.45 var(--sans);box-shadow:0 5px 18px #102e2833;pointer-events:none;white-space:normal}
 [aria-describedby~="uiTooltip"]:focus-visible{outline-offset:3px}
+.feedback-button{padding:8px 11px;font-size:11px}
+.feedback-dialog{width:520px;max-height:90vh}
+.feedback-recipient{font-size:11px;font-weight:600;color:var(--pine);overflow-wrap:anywhere}
+.feedback-dialog form>label{display:block;font-size:12px;font-weight:600;margin:15px 0 6px}
+.feedback-dialog textarea{width:100%;border:1px solid var(--line);padding:11px;background:var(--cream);font-size:13px;resize:vertical}
+.feedback-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:13px}
+.feedback-dialog .error{margin:10px 0 0}
+@media(max-width:650px){.feedback-button{padding:7px 8px;font-size:9px}.topbar-actions{gap:8px}.feedback-dialog{padding:22px}}

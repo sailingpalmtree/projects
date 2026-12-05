@@ -33,6 +33,7 @@ services:
     environment:
       OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
       OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4.1-mini}"
+      FIELDWORK_FEEDBACK_TO: "${FIELDWORK_FEEDBACK_TO:-}"
     volumes:
       - learning-data:/data
       - execution-queue:/jobs

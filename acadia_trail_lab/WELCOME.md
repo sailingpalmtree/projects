@@ -44,6 +44,8 @@ Docker Desktop is the helper that runs Fieldwork. You don’t need to open or ch
 
 That’s it. For another session, start Docker Desktop first, wait until it is running, then double-click **Start Fieldwork.command** again.
 
+To send me a thought, use **Feedback for Dad** at the top of Fieldwork. It opens an email draft with the page and project details already added. Write your message, add a screenshot in the email app if you want, then press **Send** there.
+
 ## 4. A few useful commands
 
 These commands go into **Terminal**, while it is pointed at your Fieldwork folder. To get there, open Terminal, type `cd ` (including the space), drag the **Fieldwork** folder from Finder into the Terminal window, and press **Return**. If your folder has a different name, drag that folder instead.

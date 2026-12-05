@@ -61,6 +61,7 @@ class Application:
             "recommendations": self.store.setting("recommendations"),
             "journal": self.store.journal(), "runner_ready": self.runner_ready(),
             "ai_available": tutor.available(),
+            "feedback_to": os.environ.get("FIELDWORK_FEEDBACK_TO", "").strip(),
             "supplied": {"cpp": CPP_CONTEXT.strip(), "python": PY_CONTEXT.strip()},
         }
 

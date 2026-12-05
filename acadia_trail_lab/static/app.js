@@ -22,6 +22,49 @@ const storage = {
   set(k, v) { try { localStorage.setItem(`fieldwork:${k}`, JSON.stringify(v)); } catch { /* Server remains primary. */ } },
 };
 let toastTimer;
+function markTooltip(node, text) {
+  node.dataset.tooltip = text;
+  const describedBy = new Set((node.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+  describedBy.add('uiTooltip');
+  node.setAttribute('aria-describedby', [...describedBy].join(' '));
+  return node;
+}
+function installTooltips() {
+  const tooltip = $('uiTooltip');
+  document.querySelectorAll('[data-tooltip]').forEach(node => markTooltip(node, node.dataset.tooltip));
+  let active = null;
+  const show = node => {
+    if (!node?.dataset.tooltip) return;
+    active = node;
+    tooltip.textContent = node.dataset.tooltip;
+    tooltip.hidden = false;
+    const rect = node.getBoundingClientRect();
+    const box = tooltip.getBoundingClientRect();
+    const left = Math.max(10, Math.min(innerWidth - box.width - 10, rect.left + (rect.width - box.width) / 2));
+    let top = rect.bottom + 8;
+    if (top + box.height > innerHeight - 10) top = rect.top - box.height - 8;
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${Math.max(10, top)}px`;
+  };
+  const hide = node => {
+    if (node && active !== node) return;
+    active = null;
+    tooltip.hidden = true;
+  };
+  document.addEventListener('pointerover', event => show(event.target.closest?.('[data-tooltip]')));
+  document.addEventListener('pointerout', event => {
+    const node = event.target.closest?.('[data-tooltip]');
+    if (node && !node.contains(event.relatedTarget) && document.activeElement !== node) hide(node);
+  });
+  document.addEventListener('focusin', event => show(event.target.closest?.('[data-tooltip]')));
+  document.addEventListener('focusout', event => {
+    const node = event.target.closest?.('[data-tooltip]');
+    if (node && !node.contains(event.relatedTarget) && !node.matches(':hover')) hide(node);
+  });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') hide(); });
+  window.addEventListener('scroll', () => hide(), true);
+  window.addEventListener('resize', () => hide());
+}
 function toast(text) {
   $('toast').textContent = text;
   $('toast').hidden = false;
@@ -216,7 +259,7 @@ function renderPath() {
       chapter = item.chapter;
       nodes.push(element('h3', 'path-chapter', chapter));
     }
-    const button = element('button', `path-item${item.id === state.lesson.id ? ' current' : ''}`);
+    const button = markTooltip(element('button', `path-item${item.id === state.lesson.id ? ' current' : ''}`), `${item.title}. ${item.outcome}`);
     const title = element('span', 'path-title', item.title);
     title.append(element('small', '', item.concepts.join(' · ')));
     const saved = state.work.get(key(item.id));
@@ -335,7 +378,7 @@ function renderTrailList() {
     (max === 30 || t.km <= max) && (!state.recommendations || state.recommendations.includes(t.name)));
   $('recommendationNotice').hidden = !state.recommendations;
   const nodes = trails.map(t => {
-    const button = element('button', `trail-item${t.id === state.trail?.id ? ' selected' : ''}`);
+    const button = markTooltip(element('button', `trail-item${t.id === state.trail?.id ? ' selected' : ''}`), `Select ${t.name}. Its ${t.km.toFixed(1)} km length is measured from map geometry, not an official route mileage.`);
     button.append(element('strong', '', t.name), element('span', '', `${t.km.toFixed(1)} km`));
     button.addEventListener('click', () => selectTrail(t.id));
     return button;
@@ -571,7 +614,7 @@ function renderJournal() {
     const empty = element('div', 'empty-journal');
     empty.append(element('span', '', '⌁'), element('h2', '', 'Your first page is waiting.'),
       element('p', '', 'A plan for next summer, a packing list, or a memory from Acadia.'));
-    const button = element('button', 'button primary', '+ Write a field note');
+    const button = markTooltip(element('button', 'button primary', '+ Write a field note'), 'Create your first note, plan, or packing list.');
     button.addEventListener('click', () => openNote());
     empty.append(button);
     $('journalEntries').replaceChildren(empty);
@@ -589,7 +632,7 @@ function renderJournal() {
       entry.packing.split('\n').forEach((text, index) => {
         if (!text.trim()) return;
         const checked = text.startsWith('[x] '), label = element('label', checked ? 'checked' : '');
-        const box = document.createElement('input'); box.type = 'checkbox'; box.checked = checked;
+        const box = markTooltip(document.createElement('input'), 'Mark this packing-list item as packed or not packed.'); box.type = 'checkbox'; box.checked = checked;
         const itemText = text.replace(/^\[[ x]\] /, '');
         label.append(box, document.createTextNode(itemText));
         box.addEventListener('change', async () => {
@@ -607,9 +650,9 @@ function renderJournal() {
       card.append(list);
     }
     const actions = element('div', 'journal-actions');
-    const edit = element('button', 'text-link', 'Edit note ↗');
+    const edit = markTooltip(element('button', 'text-link', 'Edit note ↗'), 'Change this note or its packing list.');
     edit.addEventListener('click', () => openNote(entry));
-    const remove = element('button', 'text-link muted', 'Delete');
+    const remove = markTooltip(element('button', 'text-link muted', 'Delete'), 'Permanently delete this field note.');
     remove.addEventListener('click', async () => {
       if (!confirm('Delete this field note? This cannot be undone.')) return;
       try {
@@ -624,6 +667,7 @@ function renderJournal() {
 }
 
 function bindEvents() {
+  installTooltips();
   document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
   document.querySelectorAll('[data-action="path"]').forEach(button => button.addEventListener('click', () => { renderPath(); $('pathDialog').showModal(); }));
   document.querySelectorAll('[data-action="tutor"]').forEach(button => button.addEventListener('click', openTutor));
